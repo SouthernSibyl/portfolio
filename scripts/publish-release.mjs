@@ -4,7 +4,7 @@
  *
  * 首次之后发新版示例：
  *   node scripts/publish-release.mjs --app ebook --apk <新APK路径> --version 1.0.8 --code 8
- * 随后 git add apps.config.json public/apps.js public/checksums.txt，commit 并 push，Pages 自动更新。
+ * 随后 git add apps.config.json docs/apps.js docs/checksums.txt，commit 并 push，Pages 自动更新。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,13 +28,13 @@ function syncPublic() {
     sizeBytes: a.sizeBytes, sha256: a.sha256, downloadUrl: a.downloadUrl, releaseUrl: a.releaseUrl,
     updatedAt: a.updatedAt,
   }));
-  fs.writeFileSync(path.join(ROOT, 'public', 'apps.js'), `window.PORTFOLIO_APPS = ${JSON.stringify(serializable, null, 2)};\n`, 'utf8');
-  fs.writeFileSync(path.join(ROOT, 'public', 'checksums.txt'), config.apps.map((a) => `${a.sha256}  ${a.assetName}`).join('\n') + '\n', 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'docs', 'apps.js'), `window.PORTFOLIO_APPS = ${JSON.stringify(serializable, null, 2)};\n`, 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'docs', 'checksums.txt'), config.apps.map((a) => `${a.sha256}  ${a.assetName}`).join('\n') + '\n', 'utf8');
 }
 
 if (argv.includes('--sync-only')) {
   syncPublic();
-  console.log('已同步 public/apps.js 与 public/checksums.txt');
+  console.log('已同步 docs/apps.js 与 docs/checksums.txt');
   process.exit(0);
 }
 
@@ -107,4 +107,4 @@ Object.assign(app, { version, versionCode, sizeBytes, sha256, downloadUrl, relea
 fs.writeFileSync(CONFIG_FILE, JSON.stringify(config, null, 2) + '\n', 'utf8');
 syncPublic();
 console.log(`已更新元数据：${app.name} v${version}\n${downloadUrl}`);
-console.log('请提交 apps.config.json、public/apps.js、public/checksums.txt 并 push。');
+console.log('请提交 apps.config.json、docs/apps.js、docs/checksums.txt 并 push。');
