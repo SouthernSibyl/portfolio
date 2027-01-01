@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" role="img" aria-label="言叶之径：一条穿过层叠山丘的小路">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8ece2"/>
+      <stop offset="1" stop-color="#d6dfd2"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf8ef"/>
+      <stop offset="1" stop-color="#ece6d6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="520" fill="url(#sky)"/>
+
+  <!-- 日轮 -->
+  <circle cx="556" cy="168" r="72" fill="#9c4731" opacity=".12"/>
+  <circle cx="556" cy="168" r="72" fill="none" stroke="#9c4731" stroke-opacity=".3"/>
+
+  <!-- 远山 / 中山 / 近坡 -->
+  <path d="M0 296C92 258 172 248 262 274S430 318 522 280 700 224 800 248V520H0Z" fill="#c7d3c4"/>
+  <path d="M0 352C120 316 212 350 322 338S520 298 622 320 742 348 800 334V520H0Z" fill="#b2c2b1"/>
+  <path d="M0 426C140 394 252 450 382 428S640 370 800 394V520H0Z" fill="#98ac97"/>
+
+  <!-- 小路：近宽远窄 -->
+  <path d="M20 494Q180 446 340 468Q500 420 640 322Q710 268 772 240L772 233Q706 258 634 306Q500 398 338 440Q180 418 20 458Z" fill="url(#road)"/>
+  <path d="M20 476Q180 432 339 454Q500 409 637 314Q708 263 772 236" fill="none" stroke="#5f725b" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <circle cx="22" cy="476" r="8" fill="#9c4731"/>
+  <circle cx="772" cy="236" r="6" fill="#9c4731"/>
+
+  <!-- 题字 -->
+  <text x="56" y="178" fill="#263229" font-family="'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif" font-size="112" letter-spacing="14">言葉</text>
+  <text x="62" y="216" fill="#526154" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" letter-spacing="6">KOTONOHA NO MICHI</text>
+
+  <!-- 印 -->
+  <g transform="translate(700 36)">
+    <rect width="56" height="56" rx="3" fill="#9c4731"/>
+    <text x="28" y="41" text-anchor="middle" fill="#fbf6ec" font-family="'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC','SimSun',serif" font-size="34" font-weight="600">径</text>
+  </g>
+
+  <!-- 叶 -->
+  <g fill="#7f9279" opacity=".85">
+    <ellipse cx="428" cy="96" rx="6" ry="17" transform="rotate(-34 428 96)"/>
+    <ellipse cx="448" cy="84" rx="6" ry="17" transform="rotate(26 448 84)"/>
+    <ellipse cx="456" cy="110" rx="5" ry="14" transform="rotate(52 456 110)"/>
+    <path d="M432 118C438 108 444 100 452 92" fill="none" stroke="#5f725b" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <text x="764" y="498" text-anchor="end" fill="#4d5a4f" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" letter-spacing="2">JLPT N5—N1</text>
+</svg>

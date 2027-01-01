@@ -25,8 +25,8 @@ const config = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
 function syncPublic() {
   const serializable = config.apps.map((a) => ({
     id: a.id, name: a.name, version: a.version, versionCode: a.versionCode, minAndroid: a.minAndroid,
-    sizeBytes: a.sizeBytes, sha256: a.sha256, downloadUrl: a.downloadUrl, releaseUrl: a.releaseUrl,
-    updatedAt: a.updatedAt,
+    sizeBytes: a.sizeBytes, sha256: a.sha256, assetName: a.assetName, downloadUrl: a.downloadUrl, releaseUrl: a.releaseUrl,
+    updatedAt: a.updatedAt, releaseNotes: a.releaseNotes || [],
   }));
   fs.writeFileSync(path.join(ROOT, 'docs', 'apps.js'), `window.PORTFOLIO_APPS = ${JSON.stringify(serializable, null, 2)};\n`, 'utf8');
   fs.writeFileSync(path.join(ROOT, 'docs', 'checksums.txt'), config.apps.map((a) => `${a.sha256}  ${a.assetName}`).join('\n') + '\n', 'utf8');
